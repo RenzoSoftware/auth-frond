@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 🔹 Animación de aparición */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* 🔹 Fondo general */
+body {
+  margin: 0;
+  background-color: #000;
+  color: white;
+  overflow: hidden;
+  font-family: "Inter", sans-serif;
+}
+
+/* 🔹 Fondo degradado (puedes usarlo en un div wrapper) */
+.bg-auth {
+  background: linear-gradient(to bottom, #000000, #1a0033);
+}
+
+/* 🔹 Contenedor del formulario */
+.form-container {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(11, 11, 20, 0.8);
+  backdrop-filter: blur(16px);
+  border: 1px solid #24243a;
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+  width: 380px;
+  min-height: 400px; /* altura base para login */
+  max-width: 420px;
+  box-shadow: 0 0 30px rgba(80, 0, 200, 0.3);
+  animation: fadeIn 0.8s ease-in-out;
+  transition: all 0.3s ease;
+}
+
+/* 🔹 Estilo específico para la vista Register */
+.form-container.register {
+  min-height: 580px; /* más altura para los inputs del registro */
+}
+
+/* 🔹 Input general */
+.form-input {
+  width: 100%;
+  padding: 1rem;
+  background-color: #0d0d1a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.5rem;
+  color: #f3f4f6;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.form-input::placeholder {
+  color: #6b7280;
+}
+
+.form-input:hover {
+  border-color: rgba(139, 92, 246, 0.3);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: rgba(139, 92, 246, 0.5);
+  background-color: #12121e;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+}
+
+/* 🔹 Botón principal */
+.login-button {
+  width: 100%;
+  padding: 0.9rem;
+  background-color: #9333ea;
+  color: white;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+.login-button:hover {
+  background-color: #7e22ce;
+  transform: scale(1.02);
+  box-shadow: 0 0 12px rgba(147, 51, 234, 0.4);
+}
+
+.login-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.login-button:active {
+  transform: scale(0.98);
+}
+
+/* 🔹 Texto de navegación (register/login link) */
+.auth-link {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #ccc;
+  text-align: center;
+}
+
+.auth-link a {
+  color: #a855f7;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.auth-link a:hover {
+  text-decoration: underline;
+}
+
+/* 🔹 Responsividad */
+@media (max-width: 480px) {
+  .form-container {
+    width: 90%;
+    padding: 2rem;
+    min-height: auto;
+  }
+  .form-container.register {
+    min-height: auto;
+  }
+}
